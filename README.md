@@ -1,8 +1,12 @@
 # Content Strategy Agent
 
-Local CSV analytics, metric-grounded content review, immutable approvals and audited
-Markdown/CSV exports. The local browser, terminal and Python host API provide an authored
-mock review journey with explicit decisions and durable receipts.
+Content Strategy Agent helps a content creator review post performance and prepare grounded
+recommendations and drafts from a local CSV. Its browser and terminal workflows keep human
+approval separate at each stage and retain receipts for Markdown and CSV exports.
+
+For example, import a synthetic posts CSV, inspect its metrics, approve a recommendation,
+then review and approve a draft before exporting it. Changes or revocation require a fresh
+approval. Roy Harden built the local analytics, review and receipt workflow in this repository.
 
 Implemented behavior includes bounded atomic import, exact metrics/source identity, actual
 shared screening/accounting in mock mode, checked previews, separate recommendation/draft
@@ -66,7 +70,7 @@ After obtaining a local listening port, serve the built browser and API on the s
 uv run --offline --no-sync python -m content_strategy serve --database .runtime/review.sqlite3 --call-database .runtime/calls.sqlite3 --namespace local --assets dist --port <assigned-local-port>
 ```
 
-Agents claim/check that port before starting. The launcher binds loopback only, uses one
+The launcher binds loopback only, uses one
 ephemeral session/CSRF boundary and prints its URL. Import a CSV or try the explicitly
 synthetic example; use the snapshot, create a demo strategy, inspect/approve a recommendation,
 draft, then inspect/approve that draft separately. Export commits both formats together.
@@ -80,6 +84,6 @@ to regenerate after an intentional source/computation change). The example has a
 React server-render checks; browser execution and visual acceptance remain unverified.
 
 See [development status](DEVELOPMENT-STATUS.md), [limitations](docs/LIMITATIONS.md),
-[lessons](LESSONS.md), [input contract](docs/input-contract.md),
+[input contract](docs/input-contract.md),
 [grounding contract](conformance/grounding.md), [source provenance](docs/VENDORED.md),
 [third-party notices](THIRD_PARTY.md) and [Bolt handoff](BOLT-HANDOFF.md).
