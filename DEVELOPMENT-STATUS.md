@@ -75,4 +75,4 @@ earlier development checkpoints and must not be added to them.
 7. Freeze a complete candidate and obtain independent finished-application review.
 
 The CLI inventory now distinguishes authored local workflow availability from model quality.
-See [README](README.md), [LESSONS](LESSONS.md) and [Bolt handoff](BOLT-HANDOFF.md).
+See [README](README.md) and [Bolt handoff](BOLT-HANDOFF.md).
